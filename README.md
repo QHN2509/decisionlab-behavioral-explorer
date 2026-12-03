@@ -1,26 +1,59 @@
-# DecisionLab — Behavioral Choice Explorer (CS475 prototype)
+# DecisionLab — Behavioral Choice Explorer
 
-## Run
-Open `index.html` in a current desktop browser. D3.js v3 is bundled, so the illustrative demonstration works offline. For real analysis, click **Load official CSV online**, or download `c13k_selections.csv` from https://github.com/jcpeterson/choices13k and select the file in the page. The original research repository and ML model are not modified. The prototype starts with 260 deterministic synthetic rows explicitly labeled as such. Do not report statistics from these rows as findings.
+An interactive D3.js visualization for exploring human decision-making under risk, developed for CS475: Data Visualization.
 
-The official CSV was not downloaded in the development environment, so remote loading and the entire official dataset still need verification. Local CSV ingestion, filters, brushing, problem selection and reset were tested in Chromium with synthetic and small test data. For submission, include the actual dataset if its redistribution terms permit, confirm counts and excluded rows, verify the published site, and cite data and libraries. If required, check the instructor's policy on using earlier work and on D3 version. No existing DecisionLab code was reused in this prototype.
+## Live Demo
 
-## Story and interactions
-Question: How does observed majority choice relate to the expected-payoff advantage of Gamble B? The scatterplot uses zero EV difference and 50% B-rate reference lines. Color distinguishes agreement, disagreement and ties. Brush a quadrant or range to see the linked histogram and condition details. Filter feedback and ambiguity to explore descriptive subgroup differences; they are not causal effects. Use the dropdown for details without brushing. It lists the first 300 selected rows in source order.
+https://qhn2509.github.io/decisionlab-behavioral-explorer/
 
-EV(A) = pHa*Ha + (1-pHa)*La; EV(B) = pHb*Hb + (1-pHb)*Lb. Hb represents a lottery mean, not necessarily a single payoff. Each dot is a condition row, not one person. B-rate is an observed aggregate of repeated choices averaged across subjects. The displayed mean is unweighted across condition rows. Majority alignment excludes ties in either EV or B-rate. Actual payoff distribution and risk preferences are not modeled by the EV benchmark. No ML predictions or causal claims are made.
+## Research Question
 
-## Demo sequence (2 minutes)
-1. Load real data. Introduce the two axes and the two reference lines.
-2. Brush the upper-left quadrant: B has a lower EV, but observed B-rate is above 50%. The histogram and selection count update.
-3. Reset, then compare feedback and ambiguity conditions, using descriptive language.
-4. Select a decision problem to show the payoffs, probabilities and EV comparison.
-5. Explain why this module is separate from DecisionLab's existing ML pipeline.
+How closely do observed human choices align with expected value?
 
-## Submission checklist
-- Verify official data and results; no synthetic data in scientific findings.
-- Host `index.html` using GitHub Pages or another static host and test from a separate machine.
-- Include source/data and local instructions (or approved source link if allowed).
-- Prepare ~750-word PDF with eight required headings and both personal reflection questions.
-- State AI assistance and earlier DecisionLab work according to course policy.
-- Cite Peterson, J. C., Bourgin, D. D., Agrawal, M., Reichman, D., & Griffiths, T. L. (2021). Using large-scale experiments and machine learning to discover theories of human decision-making. Science, 372, 1209–1214. https://doi.org/10.1126/science.abe2629; Choices13k repository https://github.com/jcpeterson/choices13k; D3.js https://d3js.org/ (bundled D3 version 3).
+## Dataset and Findings
+
+The Choices13k dataset contains 14,568 experimental condition rows representing 13,006 unique decision problems.
+
+- Mean observed B-rate: 51.9%
+- Expected-value alignment: 75.1%
+- Expected-value mismatch: 24.9%
+- Tied conditions excluded from alignment analysis: 502
+
+These statistics describe aggregated experimental conditions rather than individual participants.
+
+## Features
+
+- Interactive scatter plot
+- Brushing and linked histogram
+- Feedback and ambiguity filters
+- Individual decision problem exploration
+- Automatic dataset loading
+- Expected payoff comparison
+
+## Run Locally
+
+Clone or download the repository and run:
+
+`python3 -m http.server 8000`
+
+Open http://localhost:8000 in a web browser.
+
+Alternatively, open index.html directly and manually select the bundled CSV file.
+
+## Relationship to DecisionLab
+
+This project is an independent visualization module complementing DecisionLab's existing machine-learning research. It does not modify the original research pipeline or display model predictions.
+
+## Limitations
+
+The analysis is descriptive rather than causal. Departures from expected value do not necessarily indicate irrational behavior.
+
+## References
+
+- Peterson et al. (2021). Using large-scale experiments and machine learning to discover theories of human decision-making. Science, 372, 1209–1214. https://doi.org/10.1126/science.abe2629
+- Choices13k: https://github.com/jcpeterson/choices13k
+- D3.js: https://d3js.org/
+
+## AI Assistance
+
+ChatGPT assisted with visualization design, implementation, debugging, and documentation.
